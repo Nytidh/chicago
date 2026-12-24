@@ -193,6 +193,8 @@ html[data-color-scheme="light"] #di-chicago .ch-cle.brique { background: #D7A295
 #di-chicago .ch-moment button { font: 500 15px/1 var(--outil); padding: 8px 0 9px !important; color: var(--sourd); border-bottom: 2px solid transparent; margin-bottom: -1px; }
 #di-chicago .ch-moment button:hover { color: var(--encre); } #di-chicago .ch-moment button[aria-pressed="true"] { color: var(--or-vif); border-color: var(--or-vif); }
 #di-chicago .ch-texte { font: 400 17.5px/1.52 var(--texte); margin-top: 12px; text-wrap: pretty; }
+#di-chicago .ch-vues { display: none; flex-wrap: wrap; gap: 2px 18px; margin-top: 10px; } #di-chicago.fins:not(.plat) .ch-vues { display: flex; }
+#di-chicago .ch-vues button { font: 500 15px/1 var(--outil); padding: 7px 0 !important; color: var(--or-vif); border-bottom: 1px solid transparent; } #di-chicago .ch-vues button:hover { border-color: currentColor; }
 #di-chicago .ch-scene { display: flex; align-items: center; justify-content: space-between; gap: 14px; margin-top: 14px; padding: 10px 12px 10px 14px; background: var(--creux); box-shadow: inset 3px 0 #FFC870; }
 #di-chicago .ch-scene b { display: block; font: 600 17px/1.3 var(--texte); } #di-chicago .ch-scene small { font-size: 14px; color: var(--sourd); } #di-chicago .ch-scene .ch-lien { flex: none; }
 #di-chicago .ch-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; } #di-chicago .ch-actions .ch-bouton { flex: 1 1 auto; padding-inline: 12px !important; white-space: nowrap; }
@@ -239,6 +241,7 @@ html[data-color-scheme="light"] #di-chicago .ch-cle.brique { background: #D7A295
 #di-chicago .ch-avis.on { opacity: 1; transform: translate(-50%, 0); }
 #di-chicago .ch-legende { position: absolute; z-index: 3; left: 50%; top: 20px; transform: translateX(-50%); display: flex; gap: 14px; align-items: center; height: 42px; padding: 0 16px; font: 500 15px/1.3 var(--outil); background: rgba(var(--voile), .88); border: 1px solid var(--trait); white-space: nowrap; }
 #di-chicago .ch-conseil { position: absolute; z-index: 6; left: 50%; bottom: 128px; transform: translateX(-50%); isolation: isolate; display: flex; align-items: center; gap: 28px; padding: 20px 28px; filter: drop-shadow(0 10px 26px rgba(0, 0, 0, .42)); }
+@media (min-width: 760px) { #di-chicago .ch-conseil { width: max-content; max-width: calc(100% - 24px); } }
 #di-chicago .ch-sans3d { margin: 0; flex-basis: 100%; font: 500 15.5px/1.45 var(--outil); color: var(--or-vif); } #di-chicago .ch-conseil:has(.ch-sans3d) { flex-wrap: wrap; gap: 14px 28px; }
 #di-chicago .ch-conseil .ch-gestes { display: grid; grid-template-columns: auto auto; column-gap: 28px; } #di-chicago .ch-conseil li { white-space: nowrap; }
 
