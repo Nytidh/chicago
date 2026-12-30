@@ -18,7 +18,7 @@ html[data-color-scheme="light"] #di-chicago { color-scheme: light; --fond: #CAC5
 /* Le mode Ciel de nuit : les cartons restent clairs, ce qui est posé à même la ville redevient sombre. */
 html[data-color-scheme="light"] #di-chicago:not(.nuit)::before { background: radial-gradient(ellipse 640px 190px at 90px 30px, rgba(var(--voile), .9), rgba(var(--voile), .74) 52%, rgba(var(--voile), 0)), linear-gradient(rgba(var(--voile), .72), rgba(var(--voile), .26) 48%, rgba(var(--voile), 0) 82%); }
 html[data-color-scheme="light"] #di-chicago:not(.nuit)::after { background: linear-gradient(rgba(var(--voile), 0) 12%, rgba(var(--voile), .42) 55%, rgba(var(--voile), .78)); }
-html[data-color-scheme="light"] #di-chicago.nuit :is(.ch-tete, .ch-haut, .ch-barre, .ch-dock, .ch-cherche, .ch-temps, .ch-zoom, .ch-noms, .ch-legende, .ch-conseil) { --fond: #141110; --encre: #EDE6D6; --or: #C4A468; --or-vif: #E9C98C; --trait: rgba(196, 164, 104, .28); --sur-or: #1A140B; --voile: 20, 17, 16; --ciel-camp: #8FC2EE; --enfer-camp: #F0888E; color: var(--encre); }
+html[data-color-scheme="light"] #di-chicago.nuit :is(.ch-retour, .ch-tete, .ch-haut, .ch-barre, .ch-dock, .ch-cherche, .ch-temps, .ch-zoom, .ch-noms, .ch-legende, .ch-conseil) { --fond: #141110; --encre: #EDE6D6; --or: #C4A468; --or-vif: #E9C98C; --trait: rgba(196, 164, 104, .28); --sur-or: #1A140B; --voile: 20, 17, 16; --ciel-camp: #8FC2EE; --enfer-camp: #F0888E; color: var(--encre); }
 html[data-color-scheme="light"] #di-chicago.nuit::before, html[data-color-scheme="light"] #di-chicago.nuit::after { --voile: 20, 17, 16; }
 #di-chicago.pleine-page { position: fixed; inset: 0; height: 100dvh; min-height: 0; }
 #di-chicago:fullscreen { height: 100vh; }
@@ -74,6 +74,10 @@ html[data-color-scheme="light"] #di-chicago .ch-cle.brique { background: #D7A295
 #di-chicago .ch-tete { position: absolute; z-index: 3; left: 28px; top: 16px; pointer-events: none; text-shadow: 0 0 5px rgba(var(--voile), .9), 0 0 12px rgba(var(--voile), .85); }
 #di-chicago::before { content: ''; position: absolute; z-index: 1; inset: 0 0 auto; height: 170px; pointer-events: none; background: linear-gradient(rgba(var(--voile), .78), rgba(var(--voile), .34) 52%, rgba(var(--voile), 0)); }
 #di-chicago::after { content: ''; position: absolute; z-index: 1; inset: auto 0 0; height: 170px; pointer-events: none; background: linear-gradient(rgba(var(--voile), 0), rgba(var(--voile), .5) 50%, rgba(var(--voile), .86)); }
+/* Le retour au forum, à gauche du titre ; sur téléphone, à gauche de la recherche */
+#di-chicago .ch-retour { position: absolute; z-index: 5; left: 28px; top: 20px; display: flex; align-items: center; gap: 5px; height: 42px; padding: 0 14px 0 8px; background: rgba(var(--voile), .84); border: 1px solid var(--trait); font: 500 16px/1 var(--outil); text-decoration: none; }
+#di-chicago .ch-retour .ch-ico { color: var(--or); } #di-chicago .ch-retour:hover { color: var(--or-vif); border-color: var(--or); }
+#di-chicago.avec-retour .ch-tete { left: 144px; }
 #di-chicago .ch-titre { font: 400 34px/1.1 var(--titre); color: var(--or-vif); }
 #di-chicago .ch-phrase { font: italic 400 17px/1.4 var(--texte); }
 
@@ -175,6 +179,7 @@ html[data-color-scheme="light"] #di-chicago .ch-cle.brique { background: #D7A295
 #di-chicago [data-camp="ciel"] .ch-ligne::before { background: var(--ciel-camp); } #di-chicago [data-camp="enfer"] .ch-ligne::before { background: var(--enfer-camp); }
 #di-chicago [data-camp="ciel"] .ch-ligne i { color: var(--ciel-camp); } #di-chicago [data-camp="enfer"] .ch-ligne i { color: var(--enfer-camp); }
 #di-chicago .ch-gangs .ch-ligne::before { background: var(--g); height: 14px; width: 6px; top: 13px; }
+#di-chicago .ch-zones .ch-ligne::before { background: var(--g); height: 14px; width: 6px; top: 13px; } #di-chicago .ch-gangs .ch-ligne:disabled { cursor: default; } #di-chicago .ch-gangs small em { display: block; font-style: normal; color: var(--or-vif); margin: 2px 0; }
 #di-chicago .ch-staff { display: grid; gap: 12px; justify-items: start; margin-top: 16px; }
 #di-chicago .ch-champs { position: relative; display: grid; grid-template-columns: 30px 1fr; align-items: center; gap: 8px; margin: 12px 0; padding-right: 52px; font-size: 15.5px; }
 #di-chicago .ch-inverse { position: absolute; right: 0; top: 50%; width: 42px; height: 42px; margin-top: -21px; display: grid; place-items: center; border: 1px solid var(--trait); } #di-chicago .ch-inverse:hover { border-color: var(--or-vif); color: var(--or-vif); }
@@ -195,18 +200,45 @@ html[data-color-scheme="light"] #di-chicago .ch-cle.brique { background: #D7A295
 #di-chicago .ch-ferme { position: absolute; right: 18px; top: 20px; margin: 0; }
 #di-chicago .ch-tire { font-size: 14.5px; color: var(--sourd); padding-right: 34px; margin-bottom: 8px; } #di-chicago .ch-tire .ch-lien { font-size: 14.5px; margin-left: 8px; color: var(--encre); }
 #di-chicago .ch-ou { font: italic 400 16px/1.4 var(--texte); color: var(--sourd); margin-top: 5px; } #di-chicago .ch-ou .ch-lien { font: inherit; }
-#di-chicago .ch-moment { display: flex; gap: 20px; margin-top: 12px; border-bottom: 1px solid var(--trait); }
-#di-chicago .ch-moment button { font: 500 15px/1 var(--outil); padding: 8px 0 9px !important; color: var(--sourd); border-bottom: 2px solid transparent; margin-bottom: -1px; }
-#di-chicago .ch-moment button:hover { color: var(--encre); } #di-chicago .ch-moment button[aria-pressed="true"] { color: var(--or-vif); border-color: var(--or-vif); }
 #di-chicago .ch-texte { font: 400 17.5px/1.52 var(--texte); margin-top: 12px; text-wrap: pretty; }
 #di-chicago .ch-vues { display: none; flex-wrap: wrap; gap: 2px 18px; margin-top: 10px; } #di-chicago.fins:not(.plat) .ch-vues { display: flex; }
 #di-chicago .ch-vues button { font: 500 15px/1 var(--outil); padding: 7px 0 !important; color: var(--or-vif); border-bottom: 1px solid transparent; } #di-chicago .ch-vues button:hover { border-color: currentColor; }
 #di-chicago .ch-scene { display: flex; align-items: center; justify-content: space-between; gap: 14px; margin-top: 14px; padding: 10px 12px 10px 14px; background: var(--creux); box-shadow: inset 3px 0 #FFC870; }
 #di-chicago .ch-scene b { display: block; font: 600 17px/1.3 var(--texte); } #di-chicago .ch-scene small { font-size: 14px; color: var(--sourd); } #di-chicago .ch-scene .ch-lien { flex: none; }
 #di-chicago .ch-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; } #di-chicago .ch-actions .ch-bouton { flex: 1 1 auto; padding-inline: 12px !important; white-space: nowrap; }
+#di-chicago .ch-habitants h3 { margin-top: 18px; } #di-chicago .ch-habitants p { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 16px; margin-top: 6px; }
+#di-chicago .ch-habitants .ch-teint { color: var(--g-enfer); text-decoration-color: currentColor; font-weight: 600; } html[data-color-scheme="light"] #di-chicago .ch-habitants .ch-teint { color: var(--g-ciel); }
+#di-chicago .ch-habitants b { flex: 0 0 100%; font: 600 16px/1.3 var(--texte); } #di-chicago .ch-habitants .ch-lien { padding-block: 4px !important; overflow-wrap: anywhere; } #di-chicago .ch-habitants [hidden] { display: none; }
+/* Logement à choisir pour sa fiche (logements.js). */
+#di-chicago .ch-dock [hidden] { display: none; } #di-chicago.logements .ch-dock button { padding: 0 4px !important; } #di-chicago.logements .ch-dock button:not([data-p="logements"]) .ch-ico { display: none; }
+#di-chicago .ch-logements .ch-ligne[aria-current] { background: var(--creux); box-shadow: inset 0 0 0 1px var(--or); }
+#di-chicago .ch-trouver { position: sticky; z-index: 2; top: -16px; display: flex; align-items: center; height: 46px; margin-top: 14px; padding-left: 12px; gap: 10px; background: var(--carton); border: 1px solid var(--or); } #di-chicago .ch-trouver:focus-within { box-shadow: inset 0 0 0 1px var(--or-vif); } #di-chicago .ch-trouver > .ch-ico { color: var(--or); }
+#di-chicago .ch-trouver input { -webkit-appearance: none; appearance: none; flex: 1; min-width: 0; height: 44px; font: 400 16.5px/1 var(--outil); outline: none; text-overflow: ellipsis; } #di-chicago .ch-trouver input::-webkit-search-cancel-button { display: none; } #di-chicago .ch-trouver input::placeholder { color: var(--sourd); opacity: 1; }
+#di-chicago .ch-logements .ch-ligne i { font-style: normal; color: var(--sourd); } #di-chicago .ch-logements .ch-ligne i.ch-habite { color: var(--or-vif); } #di-chicago .ch-logements .ch-ligne small + small { grid-column: 1 / -1; }
+#di-chicago .ch-logement { margin-top: 14px; }
+#di-chicago .ch-log__ou { margin-top: 8px; font: 400 15px/1.4 var(--outil); color: var(--sourd); }
+#di-chicago .ch-champ { margin-top: 18px; } #di-chicago .ch-champ label { display: block; margin-bottom: 7px; font: 600 17px/1.3 var(--texte); } #di-chicago .ch-champ select { width: 100%; min-height: 44px; padding: 8px 10px; background: var(--carton); border: 1px solid var(--trait); color: var(--encre); font: 400 16px/1.3 var(--outil); text-overflow: ellipsis; }
+#di-chicago .ch-rouvrir { width: 100%; margin-top: 14px; } #di-chicago .ch-nombre { margin-top: 14px; }
+#di-chicago .ch-reponses { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; } #di-chicago .ch-reponses button { min-height: 32px; padding: 4px 10px !important; border: 1px solid var(--or); font: 500 14.5px/1.4 var(--outil); text-align: left; } #di-chicago .ch-reponses button span::after { content: '×' !important; margin-left: 7px; color: var(--sourd); } #di-chicago .ch-reponses button:hover { background: var(--creux); }
+#di-chicago .ch-impasse p { font: 400 16.5px/1.45 var(--texte); } #di-chicago .ch-impasse .ch-lien { display: block; min-height: 32px; text-align: left; } #di-chicago .ch-volet .ch-impasse { margin-top: 14px; }
+/* La fenêtre des questions : un carton comme les autres, dont seul le milieu défile. */
+#di-chicago .ch-choisir { position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: 24px; border: 0; background: rgba(12, 10, 9, .62); color: var(--encre); overflow: hidden; } #di-chicago .ch-choisir[open] { display: grid; place-items: center; } #di-chicago .ch-choisir::backdrop { background: none; }
+#di-chicago .ch-choisir__carton { position: relative; isolation: isolate; display: flex; flex-direction: column; width: min(660px, 100%); max-height: 100%; min-height: 0; padding: 26px 0 0; } #di-chicago .ch-choisir__carton::before { content: ''; position: absolute; z-index: -2; inset: 0; background: var(--or); clip-path: var(--marches); } #di-chicago .ch-choisir__carton::after { content: ''; position: absolute; z-index: -1; inset: 1px; background: var(--carton); clip-path: var(--marches); }
+#di-chicago .ch-choisir header { display: flex; align-items: center; justify-content: space-between; padding: 0 34px 14px; } #di-chicago .ch-choisir h2 { font-size: 31px; line-height: 1.1; }
+#di-chicago .ch-choisir__corps { flex: 1 1 auto; min-height: 0; overflow: auto; overscroll-behavior: contain; padding: 4px 34px 22px; border-block: 1px solid var(--trait); margin-inline: 1px; }
+#di-chicago .ch-choisir fieldset { min-width: 0; margin: 18px 0 0; padding: 0; border: 0; } #di-chicago .ch-choisir legend { display: block; width: 100%; padding: 0; font: 600 17px/1.3 var(--texte); color: var(--encre); } #di-chicago .ch-choisir legend small { display: block; margin-top: 2px; font: 400 14.5px/1.3 var(--outil); color: var(--sourd); } #di-chicago .ch-choisir .ch-puces { gap: 8px; } #di-chicago .ch-choisir .ch-puces button { min-height: 40px; padding: 6px 14px !important; font-size: 15.5px; text-align: left; }
+#di-chicago .ch-plus { margin-top: 22px; border-top: 1px solid var(--trait); } #di-chicago .ch-plus summary { min-height: 48px; display: flex; align-items: center; justify-content: space-between; cursor: pointer; font: 500 16px/1.3 var(--outil); color: var(--or-vif); list-style: none; } #di-chicago .ch-plus summary::-webkit-details-marker { display: none; } #di-chicago .ch-plus summary::after { content: ''; width: 8px; height: 8px; margin-right: 4px; border: solid var(--or); border-width: 0 1.5px 1.5px 0; transform: translateY(-2px) rotate(45deg); } #di-chicago .ch-plus[open] > summary::after { transform: translateY(2px) rotate(225deg); } #di-chicago .ch-plus[open] > .ch-champ:first-of-type { margin-top: 6px; }
+#di-chicago .ch-choisir :is(header, .ch-choisir__pied) { flex: none; } #di-chicago .ch-choisir__carton:focus { outline: none; } #di-chicago .ch-choisir__pied { padding: 14px 34px 24px; } #di-chicago .ch-choisir__pied .ch-actions { margin-top: 10px; } #di-chicago .ch-choisir__compte { font: 400 16px/1.4 var(--outil); color: var(--sourd); }
+@media (max-width: 759px) { #di-chicago .ch-choisir { padding: 10px; } #di-chicago .ch-choisir__carton { padding-top: 18px; } #di-chicago .ch-choisir header { padding: 0 18px 10px; } #di-chicago .ch-choisir h2 { font-size: 26px; } #di-chicago .ch-choisir__corps { padding-inline: 18px; } #di-chicago .ch-choisir__pied { padding: 12px 18px 18px; } #di-chicago .ch-choisir .ch-puces button { min-height: 44px; } #di-chicago .ch-reponses button { min-height: 40px; } }
+#di-chicago .ch-logement p { font: 400 16.5px/1.45 var(--texte); } #di-chicago .ch-logement p + .ch-actions { margin-top: 10px; } #di-chicago .ch-logement .ch-actions { margin-top: 0; }
+#di-chicago .ch-logement .ch-log__public { margin-top: 8px; font: 400 15px/1.4 var(--outil); color: var(--sourd); }
+#di-chicago .ch-log__lieu a.ch-lien { margin-left: 18px; }
+#di-chicago .ch-log__dit { font: 400 17.5px/1.5 var(--texte); margin-top: 12px; text-wrap: pretty; } #di-chicago .ch-log__dit small { display: block; font: 400 15px/1.4 var(--outil); color: var(--sourd); margin-top: 4px; }
+#di-chicago .ch-log__lieu { margin-top: 18px; font: 400 16px/1.5 var(--texte); text-wrap: pretty; } #di-chicago .ch-log__lieu h3 { margin-bottom: 4px; } #di-chicago .ch-log__lieu .ch-lien { margin-top: 6px; }
 #di-chicago .ch-vrai { font: 400 15px/1.55 var(--outil); margin-top: 18px; text-wrap: pretty; } #di-chicago .ch-vrai b { font-weight: 600; color: var(--or-vif); }
 #di-chicago .ch-libre { font: 400 15px/1.45 var(--outil); color: var(--sourd); margin-top: 12px; }
 #di-chicago .ch-outils { display: flex; margin-top: 16px; border: 1px solid var(--trait); }
+#di-chicago.plat .ch-jour { display: none; }
 #di-chicago .ch-outils button { flex: 1 1 0; display: grid; justify-items: center; align-content: start; gap: 5px; padding: 9px 2px 8px !important; font: 500 13.5px/1.2 var(--outil); text-align: center; } #di-chicago .ch-outils button + button { border-left: 1px solid var(--trait); }
 #di-chicago .ch-outils .ch-ico { color: var(--or); } #di-chicago .ch-outils button:hover { background: var(--creux); color: var(--or-vif); }
 #di-chicago .ch-pres h3 { margin-top: 18px; }
@@ -262,6 +294,7 @@ html[data-color-scheme="light"] #di-chicago .ch-cle.brique { background: #D7A295
 #di-chicago .ch-carton .ch-dit { font-style: italic; font-size: 19px; margin-top: 10px; }
 #di-chicago .ch-jauge { display: block; height: 3px; margin: 28px auto 0; width: 60%; background: var(--trait); }
 #di-chicago .ch-jauge b { display: block; height: 100%; background: var(--or-vif); transform: scaleX(0); transform-origin: 0 50%; transition: transform .7s cubic-bezier(.3,.6,.5,1); will-change: transform; }
+#di-chicago .ch-carton .ch-sortie { display: inline-block; margin-top: 26px; }
 #di-chicago .ch-attente.panne { overflow: auto; padding: 24px 0; } #di-chicago .panne .ch-carton { padding-block: 40px 34px; } #di-chicago .panne .ch-titre { font-size: 30px; }
 #di-chicago .ch-secours { columns: 2; margin-top: 22px; text-align: left; font-size: 15px; } #di-chicago .ch-secours li { padding: 4px 0; } #di-chicago .ch-secours a { text-decoration: underline; text-decoration-color: var(--or); text-underline-offset: 4px; }
 
@@ -274,14 +307,16 @@ html[data-color-scheme="light"] #di-chicago .ch-cle.brique { background: #D7A295
   #di-chicago .ch-haut { right: 12px; top: 10px; } #di-chicago .ch-haut .ch-plein { display: none; }
   #di-chicago .ch-barre { display: contents; }
   #di-chicago .ch-cherche { position: absolute; z-index: 4; left: 12px; right: 12px; top: 62px; background: rgba(var(--voile), .92); border: 1px solid var(--trait); }
+  #di-chicago.avec-retour .ch-tete { left: 14px; } #di-chicago .ch-retour { left: 12px; top: 62px; height: 48px; padding: 0 11px 0 4px; gap: 2px; background: rgba(var(--voile), .92); } #di-chicago.avec-retour .ch-cherche { left: 104px; } #di-chicago .ch-cherche input { min-width: 0; text-overflow: ellipsis; }
   #di-chicago .ch-dock { position: absolute; z-index: 7; left: 0; right: 0; bottom: 0; padding-bottom: env(safe-area-inset-bottom); background: rgb(var(--voile)); border-top: 1px solid var(--trait); }
   #di-chicago .ch-dock button { flex: 1 1 0; flex-direction: column; gap: 4px; height: 56px; font-size: 12.5px; } #di-chicago .ch-dock .ch-ico { width: 21px; height: 21px; } #di-chicago .ch-dock [data-p="heure"] { display: flex; }
+  #di-chicago.logements .ch-dock button:not([data-p="logements"]) .ch-ico { display: block; } #di-chicago.logements .ch-dock button { padding: 0 !important; font-size: 11.5px; }
   #di-chicago .ch-dock button::after { inset: 0 14px auto; } #di-chicago .ch-compte { position: absolute; left: calc(50% + 6px); top: 4px; }
   #di-chicago .ch-zoom { right: 12px; top: 118px; bottom: auto; flex-direction: column; } #di-chicago .ch-zoom button:is(:nth-child(3), :nth-child(4)) { display: none; } #di-chicago .ch-zoom .large { padding: 0 !important; } #di-chicago .ch-zoom .large span { display: none; } #di-chicago .ch-zoom button + button { margin: -1px 0 0; }
   #di-chicago .ch-bascule { right: 104px; top: 10px; } #di-chicago .ch-bascule button { min-width: 44px; padding: 0 8px !important; } #di-chicago .ch-bascule .ch-ico { display: none; } #di-chicago .ch-echelle { left: 14px; bottom: calc(70px + env(safe-area-inset-bottom)); } #di-chicago:is(.fiche, .volet) .ch-echelle { display: none; } #di-chicago.plat .ch-zoom .large { display: flex; }
   #di-chicago .ch-temps { display: none; } #di-chicago.p-heure .ch-temps { display: block; left: 0; right: 0; bottom: calc(56px + env(safe-area-inset-bottom)); width: auto; padding: 14px 16px 12px; background: rgb(var(--voile)); border-top: 1px solid var(--trait); z-index: 5; }
   #di-chicago .ch-meteo button { padding: 0 8px !important; width: 42px; justify-content: center; } #di-chicago .ch-meteo button span { display: none; }
-  #di-chicago :is(.ch-volet, .ch-fiche) { left: 6px; right: 6px; width: auto; top: auto; bottom: calc(60px + env(safe-area-inset-bottom)); max-height: 52%; z-index: 6; } #di-chicago :is(.ch-volet, .ch-fiche).grand { max-height: calc(100% - 178px); }
+  #di-chicago :is(.ch-volet, .ch-fiche) { left: 6px; right: 6px; width: auto; top: auto; bottom: calc(60px + env(safe-area-inset-bottom)); max-height: 52%; z-index: 6; } #di-chicago :is(.ch-volet, .ch-fiche).grand { max-height: calc(100% - 178px); } #di-chicago .ch-trouver { top: -14px; } #di-chicago .ch-volet.grand[data-p="logements"] { height: calc(100% - 178px); }
   #di-chicago :is(.ch-volet, .ch-fiche):not(.tire) { transition: transform .2s; }
   #di-chicago .ch-prise { touch-action: none; position: relative; } #di-chicago .ch-prise::before { content: ''; position: absolute; left: 50%; top: -9px; width: 44px; height: 4px; margin-left: -22px; background: var(--trait); }
   #di-chicago :is(.ch-rouleau, .ch-cadre) { padding: 14px 18px 16px; margin-block: 11px; } #di-chicago .ch-cadre h2 { font-size: 26px; } #di-chicago .ch-ferme { top: 12px; right: 10px; width: 44px; height: 44px; } #di-chicago .ch-texte { font-size: 17px; }
@@ -292,3 +327,14 @@ html[data-color-scheme="light"] #di-chicago .ch-cle.brique { background: #D7A295
 }
 @media (max-height: 660px) and (min-width: 760px) { #di-chicago .ch-volet { max-height: calc(100% - 200px); z-index: 5; } #di-chicago .ch-fiche { top: 70px; max-height: calc(100% - 84px); z-index: 4; } #di-chicago .ch-conseil { bottom: 20px; } }
 @media (prefers-reduced-motion: reduce) { #di-chicago * { transition: none !important; } }
+
+/* La carte postale, montrée avant d'être enregistrée */
+#di-chicago .ch-postale { position: absolute; inset: 0; z-index: 12; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; padding: 24px; background: rgba(12, 10, 9, .94); color: #EDE6D6; animation: ch-poste .28s ease-out; }
+#di-chicago .ch-postale img { display: block; width: auto; height: auto; max-width: min(960px, 100%); max-height: calc(100% - 130px); object-fit: contain; box-shadow: 0 18px 60px rgba(0, 0, 0, .55); -webkit-touch-callout: default; user-select: auto; }
+#di-chicago .ch-postale p { font: 400 16px/1.4 var(--outil); text-align: center; }
+#di-chicago .ch-postale > div { display: flex; gap: 12px; }
+#di-chicago .ch-postale button { height: 44px; padding: 0 22px !important; border: 1px solid #C4A468; color: #EDE6D6; font: 500 16px/1 var(--outil); }
+#di-chicago .ch-postale button:first-child:not(:last-child) { background: #C4A468; color: #1A140B; }
+#di-chicago .ch-postale button:is(:hover, :focus-visible) { outline: 2px solid #E9C98C; outline-offset: 2px; }
+@keyframes ch-poste { from { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { #di-chicago .ch-postale { animation: none; } }
