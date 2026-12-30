@@ -209,6 +209,17 @@ html[data-color-scheme="light"] #di-chicago .ch-cle.brique { background: #D7A295
 #di-chicago .ch-habitants h3 { margin-top: 18px; } #di-chicago .ch-habitants p { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 16px; margin-top: 6px; }
 #di-chicago .ch-habitants .ch-teint { color: var(--g-enfer); text-decoration-color: currentColor; font-weight: 600; } html[data-color-scheme="light"] #di-chicago .ch-habitants .ch-teint { color: var(--g-ciel); }
 #di-chicago .ch-habitants b { flex: 0 0 100%; font: 600 16px/1.3 var(--texte); } #di-chicago .ch-habitants .ch-lien { padding-block: 4px !important; overflow-wrap: anywhere; } #di-chicago .ch-habitants [hidden] { display: none; }
+/* Les habitants à la place des lieux (voletHabitants, etiqueter). */
+#di-chicago .ch-qui.ch-teint { color: var(--g-enfer); } html[data-color-scheme="light"] #di-chicago .ch-qui.ch-teint { color: var(--g-ciel); } html[data-color-scheme="light"] #di-chicago.nuit .ch-noms .ch-qui.ch-teint { color: var(--g-enfer); }
+#di-chicago .ch-gens .ch-qui:not(:first-child)::before { content: ', '; color: var(--encre); } #di-chicago .ch-gens .ch-reste:not(:first-child)::before { content: ' '; }
+#di-chicago .ch-nom.habite, #di-chicago.plat .ch-nom.habite { font: 600 15px/1.25 var(--outil); color: var(--encre); background: rgba(var(--voile), .84); padding: 4px 9px !important; text-shadow: none; text-align: left; } #di-chicago .ch-nom.habite .ch-qui { display: block; } #di-chicago .ch-nom.habite .ch-reste { font-weight: 400; color: var(--sourd); }
+#di-chicago .ch-nom.habite.choisi { background: var(--or); color: var(--sur-or); } #di-chicago .ch-nom.habite.choisi .ch-qui { color: inherit !important; }
+#di-chicago .ch-volet[data-p="habitants"] .ch-rouleau > div > .ch-lien { margin-top: 16px; }
+#di-chicago .ch-ligne b.ch-qui.ch-teint { font-weight: 600; } #di-chicago .ch-trouves:empty { display: none; }
+@media (min-width: 1181px) { #di-chicago.peuplee :is(.ch-barre, .ch-volet) { width: 484px; } #di-chicago.peuplee .ch-dock button { font-size: 15.5px; } }
+@media (max-width: 1180px) and (min-width: 961px) { #di-chicago.peuplee :is(.ch-barre, .ch-volet) { width: 400px; } }
+@media (max-width: 1180px) and (min-width: 760px) { #di-chicago.peuplee .ch-dock button { padding: 0 4px !important; } #di-chicago.peuplee .ch-dock .ch-ico { display: none; } }
+@media (max-width: 759px) { #di-chicago.peuplee .ch-dock button { padding: 0 !important; font-size: 11.5px; } #di-chicago .ch-volet.grand[data-p="habitants"] { height: calc(100% - 178px); } }
 /* Logement à choisir pour sa fiche (logements.js). */
 #di-chicago .ch-dock [hidden] { display: none; } #di-chicago.logements .ch-dock button { padding: 0 4px !important; } #di-chicago.logements .ch-dock button:not([data-p="logements"]) .ch-ico { display: none; }
 #di-chicago .ch-logements .ch-ligne[aria-current] { background: var(--creux); box-shadow: inset 0 0 0 1px var(--or); }
